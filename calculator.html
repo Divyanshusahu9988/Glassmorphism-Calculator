@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glass Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh2cJ-OPmYJbGDD1aYFG4u8-NydJw3ln7VvWj1NVgU0yNi1XPKIxVlyUZhKJcQTHeb710&usqp=CAU') no-repeat center center/cover;
+      backdrop-filter: blur(10px);
+      color: rgb(228, 218, 218);
+    }
+
+    .developer {
+      font-size: 22px;
+      margin-bottom: 20px;
+      background: rgba(6, 239, 25, 0.1);
+      padding: 8px 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 10px rgba(182, 218, 5, 0.3);
+      font-weight: bold;
+    }
+
+    .calculator {
+      background: rgba(49, 138, 99, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(13, 1, 1, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      width: 300px;
+      border: 1px solid rgba(237, 88, 13, 0.2);
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: rgba(33, 3, 3, 0.2);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-align: right;
+      line-height: 60px;
+      padding: 0 10px;
+      color: rgb(9, 226, 237);
+      overflow: hidden;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(156, 196, 9, 0.15);
+      color: rgb(26, 6, 6);
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    button:hover {
+      background: rgba(247, 199, 199, 0.25);
+      box-shadow: 0 0 10px #021e1b;
+    }
+
+    .equal {
+      grid-column: span 2;
+      background-color: #042421;
+      color: #000;
+    }
+
+    .clear {
+      background-color: hsl(319, 100%, 57%);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Developer Name in Bold -->
+  <div class="developer"><strong>🔧 Developed by Divyanshu Sahu</strong></div>
+
+  <!-- Calculator -->
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="append('%')">%</button>
+      <button onclick="append('/')">/</button>
+      <button onclick="append('*')">*</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('-')">-</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="calculate()">=</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+
+    function append(value) {
+      if (display.innerText === "0") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+    }
+
+    function calculate() {
+      try {
+        display.innerText = eval(display.innerText);
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
